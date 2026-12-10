@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ground: #F7F6F2;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0EFE9;
+  --border-hairline: #E4E1D8;
+  --border-strong: #CFCBC0;
+  --ink-primary: #151513;
+  --ink-secondary: #5C5951;
+  --ink-muted: #847F75;
+  --emerald-ink: #136346;
+  --emerald-bg: #EBF6F1;
+  --ochre-ink: #9A5506;
+  --ochre-bg: #FDF4E6;
+  --crimson-ink: #B42318;
+  --crimson-bg: #FCECEB;
+  --cobalt-ink: #1D4ED8;
+  --cobalt-bg: #EDF2FE;
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--cobalt-ink);
+    outline-offset: 2px;
+  }
+}
+
+.mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+
+.ledger-panel-subtle {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+}
+
+/* Custom precision slider styling */
+input[type="range"].ballast-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  background: #DFDCD2;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].ballast-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #151513;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(21, 21, 19, 0.28);
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].ballast-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

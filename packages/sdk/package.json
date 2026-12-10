@@ -1,0 +1,39 @@
+{
+  "name": "@ballast/sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency fail-open LLM margin guardrail & idempotent double-entry usage metering SDK for AI SaaS.",
+  "license": "MIT",
+  "homepage": "https://github.com/tarun753/ballast#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tarun753/ballast.git",
+    "directory": "packages/sdk"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ballast",
+    "ai-billing",
+    "llm-guardrails",
+    "gross-margin",
+    "openai",
+    "anthropic",
+    "gemini",
+    "usage-based-billing"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

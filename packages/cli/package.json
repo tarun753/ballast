@@ -1,0 +1,37 @@
+{
+  "name": "ballast-audit",
+  "version": "1.0.0",
+  "description": "100% offline CLI to audit which AI SaaS customers cost more in LLM tokens than they pay.",
+  "license": "MIT",
+  "homepage": "https://github.com/tarun753/ballast#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tarun753/ballast.git",
+    "directory": "packages/cli"
+  },
+  "type": "module",
+  "bin": {
+    "ballast-audit": "./dist/ballast-audit.js"
+  },
+  "main": "./dist/ballast-audit.js",
+  "types": "./dist/ballast-audit.d.ts",
+  "files": [
+    "dist",
+    "sample-usage.csv",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ai-saas",
+    "llm-cost",
+    "gross-margin",
+    "finops",
+    "openai",
+    "anthropic",
+    "gemini",
+    "unit-economics"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

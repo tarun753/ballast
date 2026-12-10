@@ -1,0 +1,12 @@
+customer,monthly_revenue_usd,model_id,input_tokens,output_tokens,cached_tokens,tool_calls
+Acme Legal AI,199,claude-opus-4-1,1800000,240000,50000,45
+Acme Legal AI,199,claude-opus-4-1,2100000,310000,80000,60
+Acme Legal AI,199,gpt-5,1400000,190000,40000,30
+Acme Legal AI,199,claude-opus-4-1,4200000,580000,100000,90
+Acme Legal AI,199,claude-opus-4-1,3800000,520000,90000,80
+RocketOps Agents,149,gpt-5,4500000,620000,100000,120
+RocketOps Agents,149,claude-opus-4-1,3400000,480000,60000,95
+BrightFin Copilot,990,claude-sonnet-4-5,12000000,1400000,4200000,80
+BrightFin Copilot,990,gemini-2.5-flash,9000000,950000,4500000,20
+Cedar Health,1490,gemini-2.5-flash,8500000,820000,4000000,15
+Cedar Health,1490,claude-haiku-4-5,6200000,740000,2800000,10

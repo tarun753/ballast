@@ -1,0 +1,11 @@
+node_modules/
+dist/
+packages/*/dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.tgz
+.env
+.env.local
+.DS_Store
