@@ -2,19 +2,15 @@ services:
   - type: web
     name: ballast-ledger
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /api/v1/health
-    disk:
-      name: ballast-sqlite
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: HOST
         value: 0.0.0.0
       - key: PORT
         value: "3840"
       - key: BALLAST_DB_PATH
-        value: /data/ballast.db
+        value: /tmp/ballast.db
       - key: BALLAST_API_KEY
         sync: false
       - key: STRIPE_SECRET_KEY
