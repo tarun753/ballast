@@ -11,11 +11,3 @@ services:
         value: "3840"
       - key: BALLAST_DB_PATH
         value: /tmp/ballast.db
-      - key: BALLAST_API_KEY
-        sync: false
-      - key: STRIPE_SECRET_KEY
-        sync: false
-      - key: STRIPE_WEBHOOK_SECRET
-        sync: false
-      - key: BALLAST_SLACK_WEBHOOK_URL
-        sync: false
