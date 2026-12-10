@@ -6,7 +6,7 @@
   "homepage": "https://github.com/tarun753/ballast#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tarun753/ballast.git",
+    "url": "git+https://github.com/tarun753/ballast.git",
     "directory": "packages/sdk"
   },
   "type": "module",

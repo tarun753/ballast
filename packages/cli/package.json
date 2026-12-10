@@ -6,12 +6,12 @@
   "homepage": "https://github.com/tarun753/ballast#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tarun753/ballast.git",
+    "url": "git+https://github.com/tarun753/ballast.git",
     "directory": "packages/cli"
   },
   "type": "module",
   "bin": {
-    "ballast-audit": "./dist/ballast-audit.js"
+    "ballast-audit": "dist/ballast-audit.js"
   },
   "main": "./dist/ballast-audit.js",
   "types": "./dist/ballast-audit.d.ts",
