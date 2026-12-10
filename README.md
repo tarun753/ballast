@@ -1,5 +1,7 @@
 # Ballast — Margin-Protected Billing & Unit Economics for AI SaaS
 
+**Live Demo:** https://ballast-ledger.onrender.com · **Offline CLI:** `npx ballast-audit`
+
 Ballast is a **Double-Entry AI Margin Ledger, Live Pricing & Model-Routing Replayer, and Runtime Margin Circuit-Breaker** built for AI SaaS and agentic software companies.
 
 ## The Problem
