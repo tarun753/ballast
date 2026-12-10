@@ -13,6 +13,13 @@ Customers pay a predictable monthly subscription, while every LLM and autonomous
 
 ## Quick Start
 
+### 1. Run the 100% Offline Audit CLI (Zero Signup)
+```bash
+npx ballast-audit
+npx ballast-audit --file ./your-llm-usage.csv
+```
+
+### 2. Run the Full Ballast Ledger Locally
 ```bash
 npm install
 npm run build
@@ -25,9 +32,27 @@ For hot-reload development (API on `:3840`, Vite on `:5173`):
 npm run dev
 ```
 
-Run the automated unit & API integration test suite:
+Run the automated unit, API, SDK, and security test suite:
 ```bash
 npm test
+```
+
+## Deploy to Production Cloud (Fly.io / Render / Docker)
+Copy `.env.example` to configure optional production security & integrations:
+- `BALLAST_API_KEY`: Enforces constant-time Bearer token auth on `/api/v1/*` (leave unset for open demo mode)
+- `STRIPE_SECRET_KEY`: Switches Stripe InvoiceItem sync from deterministic sandbox to live Stripe API
+- `STRIPE_WEBHOOK_SECRET`: Enforces HMAC-SHA256 `Stripe-Signature` verification with 5-minute replay protection
+- `BALLAST_SLACK_WEBHOOK_URL`: Sends real-time Slack alerts when a margin guardrail saves `>= $0.50`
+
+```bash
+# Fly.io (with persistent SQLite volume)
+fly launch --copy-config --yes
+fly secrets set BALLAST_API_KEY=bl_live_... STRIPE_SECRET_KEY=sk_... STRIPE_WEBHOOK_SECRET=whsec_...
+fly deploy
+
+# Or Docker locally
+docker build -t ballast .
+docker run -p 3840:3840 -v ballast_data:/data ballast
 ```
 
 ## Core REST API

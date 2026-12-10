@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const dbPath = process.env.BALLAST_DB_PATH || path.join(rootDir, 'data', 'ballast.db');
 const port = Number(process.env.PORT || 3840);
+const host = process.env.HOST || '127.0.0.1';
 const distDir = path.join(rootDir, 'dist');
 
 const db = new BallastDB(dbPath);
@@ -17,6 +18,6 @@ if (db.isEmpty()) {
 
 const app = createApp(db, distDir);
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Ballast ledger engine running on http://127.0.0.1:${port}`);
+app.listen(port, host, () => {
+  console.log(`Ballast ledger engine running on http://${host}:${port}`);
 });

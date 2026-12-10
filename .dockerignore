@@ -1,0 +1,12 @@
+node_modules
+dist
+packages/*/dist
+data
+*.db
+*.db-shm
+*.db-wal
+.git
+.env
+.env.local
+.DS_Store
+tests

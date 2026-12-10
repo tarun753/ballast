@@ -7,6 +7,11 @@ import { z } from 'zod';
 import type { BallastDB } from './db.ts';
 import { seedDatabase } from './seed.ts';
 import { processStripeWebhook, syncPendingOveragesToStripe } from './stripe-sync.ts';
+import {
+  notifySlackIfConfigured,
+  requireApiKeyIfConfigured,
+  verifyStripeWebhookSignature,
+} from './security.ts';
 import type {
   FeatureKey,
   GuardrailAction,
@@ -161,7 +166,15 @@ function parseCsvRows(csvText: string): Record<string, string>[] {
 export function createApp(db: BallastDB, distDir?: string): express.Express {
   const app = express();
   app.use(cors());
-  app.use(express.json({ limit: '5mb' }));
+  app.use(
+    express.json({
+      limit: '5mb',
+      verify: (req, _res, buf) => {
+        (req as express.Request & { rawBody?: string }).rawBody = buf.toString('utf8');
+      },
+    }),
+  );
+  app.use('/api/v1', requireApiKeyIfConfigured);
 
   const loadMaps = () => {
     const plansArr = db.getPricingPlans();
@@ -386,6 +399,17 @@ export function createApp(db: BallastDB, distDir?: string): express.Express {
           guardrailDecision.estimatedCallCogsUsd - guardrailDecision.effectiveCallCogsUsd,
         );
         db.recordPolicyTrigger(guardrailDecision.triggeredPolicyId, saved);
+        if (saved >= 0.5 && guardrailAction !== 'allow') {
+          void notifySlackIfConfigured({
+            customerName: customer.name,
+            policyName: guardrailDecision.triggeredPolicyName ?? guardrailDecision.triggeredPolicyId,
+            action: guardrailAction,
+            requestedModelId: requestedModel.id,
+            effectiveModelId: guardrailDecision.effectiveModelId,
+            savedUsd: saved,
+            customerMarginPct: econBefore.grossMarginPct,
+          });
+        }
       }
       if (guardrailAction === 'downgrade_model' && guardrailDecision.effectiveModelId !== requestedModel.id) {
         routedFromModelId = requestedModel.id;
@@ -920,6 +944,21 @@ export function createApp(db: BallastDB, distDir?: string): express.Express {
   });
 
   app.post('/api/v1/webhooks/stripe', (req, res) => {
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+    if (webhookSecret) {
+      const rawBody =
+        (req as express.Request & { rawBody?: string }).rawBody ?? JSON.stringify(req.body);
+      const check = verifyStripeWebhookSignature(
+        rawBody,
+        req.headers['stripe-signature'] as string | undefined,
+        webhookSecret,
+      );
+      if (!check.valid) {
+        res.status(400).json({ error: check.reason ?? 'Invalid Stripe webhook signature' });
+        return;
+      }
+    }
+
     const schema = z.object({
       id: z.string().min(4),
       type: z.enum(['checkout.session.completed', 'invoice.paid']),
