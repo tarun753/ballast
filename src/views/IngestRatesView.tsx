@@ -26,11 +26,11 @@ interface IngestRatesViewProps {
 }
 
 const SAMPLE_CSV = `customer_id,feature,model_id,input_tokens,output_tokens,cached_tokens,tool_calls,timestamp
-cust_meridian,deep_research,claude-opus-4-1,210000,24000,12000,8,2026-12-10T09:15:00Z
-cust_meridian,agent_workflow,claude-sonnet-4-5,145000,14500,45000,4,2026-12-10T09:42:00Z
-cust_quarry,agent_workflow,gpt-5,168000,19200,8000,9,2026-12-10T10:05:00Z
-cust_lumen,doc_extract,gemini-2.5-flash,110000,9200,55000,1,2026-12-10T10:20:00Z
-cust_helio,code_review,claude-sonnet-4-5,132000,16400,24000,3,2026-12-10T11:02:00Z`;
+cust_meridian,deep_research,claude-opus-5-5,210000,24000,12000,8,2026-12-10T09:15:00Z
+cust_meridian,agent_workflow,claude-sonnet-5-5,145000,14500,45000,4,2026-12-10T09:42:00Z
+cust_quarry,agent_workflow,gpt-6.3-astra,168000,19200,8000,9,2026-12-10T10:05:00Z
+cust_lumen,doc_extract,gemini-3.5-flash-lite,110000,9200,55000,1,2026-12-10T10:20:00Z
+cust_helio,code_review,claude-sonnet-5-5,132000,16400,24000,3,2026-12-10T11:02:00Z`;
 
 export const IngestRatesView: React.FC<IngestRatesViewProps> = ({
   models,
@@ -523,7 +523,7 @@ export const IngestRatesView: React.FC<IngestRatesViewProps> = ({
 const out = await ballast.wrapLLMCall({
   customerId: 'cust_meridian',
   feature: 'agent_workflow',
-  requestedModelId: 'claude-opus-4-1',
+  requestedModelId: 'claude-opus-5-5',
   estimatedInputTokens: 120_000,
   estimatedOutputTokens: 14_000,
   execute: (model) => callAnthropic(model, prompt),

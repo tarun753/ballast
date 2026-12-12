@@ -101,8 +101,8 @@ describe('Ballast Production Security: API Key Auth, Stripe HMAC & Slack Alerts'
       customerName: 'Meridian Legal Ops',
       policyName: 'Runaway Agent Loop Circuit-Breaker',
       action: 'downgrade_model',
-      requestedModelId: 'claude-opus-4-1',
-      effectiveModelId: 'claude-haiku-4-5',
+      requestedModelId: 'claude-opus-5-5',
+      effectiveModelId: 'claude-haiku-5-5',
       savedUsd: 3.19,
       customerMarginPct: -89.8,
     });
@@ -120,14 +120,14 @@ describe('Ballast Production Security: API Key Auth, Stripe HMAC & Slack Alerts'
         customerName: 'Meridian Legal Ops',
         policyName: 'Runaway Agent Loop Circuit-Breaker',
         action: 'downgrade_model',
-        requestedModelId: 'claude-opus-4-1',
-        effectiveModelId: 'claude-haiku-4-5',
+        requestedModelId: 'claude-opus-5-5',
+        effectiveModelId: 'claude-haiku-5-5',
         savedUsd: 3.19,
         customerMarginPct: -89.8,
       },
       mockFetch,
     );
     expect(res.sent).toBe(true);
-    expect(capturedBody).toContain('claude-haiku-4-5');
+    expect(capturedBody).toContain('claude-haiku-5-5');
   });
 });

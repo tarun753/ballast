@@ -43,7 +43,7 @@ export const GuardrailsLabView: React.FC<GuardrailsLabViewProps> = ({
   // Interactive API Lab state
   const [customerId, setCustomerId] = useState(customers[0]?.customer.id ?? 'cust_meridian');
   const [feature, setFeature] = useState<FeatureKey>('agent_workflow');
-  const [modelId, setModelId] = useState('claude-opus-4-1');
+  const [modelId, setModelId] = useState('claude-opus-5-5');
   const [inputTokens, setInputTokens] = useState(145_000);
   const [outputTokens, setOutputTokens] = useState(16_000);
   const [toolCalls, setToolCalls] = useState(6);
@@ -69,7 +69,7 @@ export const GuardrailsLabView: React.FC<GuardrailsLabViewProps> = ({
   const [newFeatureScope, setNewFeatureScope] = useState('all');
   const [newThreshold, setNewThreshold] = useState(45);
   const [newAction, setNewAction] = useState<GuardrailAction>('downgrade_model');
-  const [newFallback, setNewFallback] = useState('gemini-2.5-flash');
+  const [newFallback, setNewFallback] = useState('gemini-3.5-flash-lite');
 
   const selectedCustomer = customers.find((c) => c.customer.id === customerId) ?? customers[0];
 

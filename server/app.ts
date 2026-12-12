@@ -466,7 +466,7 @@ export function createApp(db: BallastDB, distDir?: string): express.Express {
     const schema = z.object({
       customerId: z.string().min(1),
       feature: z.enum(FEATURE_KEYS).default('agent_workflow'),
-      modelId: z.string().min(1).default('claude-opus-4-1'),
+      modelId: z.string().min(1).default('claude-opus-5-5'),
       count: z.number().int().min(1).max(30).default(8),
       enforceGuardrails: z.boolean().default(true),
     });

@@ -28,7 +28,7 @@ try {
   const { result, effectiveModelId, wasDowngraded } = await ballast.wrapLLMCall({
     customerId: 'cust_meridian',
     feature: 'agent_workflow',
-    requestedModelId: 'claude-opus-4-1',
+    requestedModelId: 'claude-opus-5-5',
     estimatedInputTokens: 120_000,
     estimatedOutputTokens: 14_000,
     estimatedToolCalls: 4,

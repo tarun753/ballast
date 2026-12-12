@@ -33,6 +33,11 @@ export function roundPct(n: number): number {
   return Math.round((n + Number.EPSILON) * 10) / 10;
 }
 
+// Claude Haiku 5.5 bills every token rate at 5x once a request's prompt passes 100k tokens
+const LONG_PROMPT_PRICING: Record<string, { aboveTokens: number; multiplier: number }> = {
+  'claude-haiku-5-5': { aboveTokens: 100_000, multiplier: 5 },
+};
+
 export function computeEventCogsUsd(
   rate: ModelRate,
   inputTokens: number,
@@ -42,9 +47,11 @@ export function computeEventCogsUsd(
 ): number {
   const safeCached = Math.max(0, Math.min(cachedTokens, inputTokens));
   const uncachedInput = Math.max(0, inputTokens - safeCached);
-  const inputCost = (uncachedInput / 1_000_000) * rate.inputPer1M;
-  const cachedCost = (safeCached / 1_000_000) * rate.cachedInputPer1M;
-  const outputCost = (Math.max(0, outputTokens) / 1_000_000) * rate.outputPer1M;
+  const longPrompt = LONG_PROMPT_PRICING[rate.id];
+  const tokenMult = longPrompt && inputTokens > longPrompt.aboveTokens ? longPrompt.multiplier : 1;
+  const inputCost = (uncachedInput / 1_000_000) * rate.inputPer1M * tokenMult;
+  const cachedCost = (safeCached / 1_000_000) * rate.cachedInputPer1M * tokenMult;
+  const outputCost = (Math.max(0, outputTokens) / 1_000_000) * rate.outputPer1M * tokenMult;
   const toolCost = Math.max(0, toolCalls) * (rate.perCallFee > 0 ? rate.perCallFee : 0.008);
   return roundMicro(inputCost + cachedCost + outputCost + toolCost);
 }

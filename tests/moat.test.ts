@@ -18,7 +18,7 @@ describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Aud
       idempotencyKey: 'req_retry_safe_001',
       customerId: 'cust_lumen',
       feature: 'doc_extract',
-      modelId: 'gemini-2.5-flash',
+      modelId: 'gemini-3.5-flash-lite',
       inputTokens: 50_000,
       outputTokens: 4_000,
       enforceGuardrails: false,
@@ -96,7 +96,7 @@ describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Aud
     const res = await failOpenSdk.wrapLLMCall({
       customerId: 'cust_meridian',
       feature: 'agent_workflow',
-      requestedModelId: 'claude-opus-4-1',
+      requestedModelId: 'claude-opus-5-5',
       estimatedInputTokens: 50_000,
       estimatedOutputTokens: 5_000,
       execute: async (model) => {
@@ -105,17 +105,17 @@ describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Aud
       },
     });
     expect(res.failedOpen).toBe(true);
-    expect(executedModel).toBe('claude-opus-4-1');
+    expect(executedModel).toBe('claude-opus-5-5');
 
-    // 2. Auto-downgrade test: mock authorize returning downgrade_model -> claude-haiku-4-5
+    // 2. Auto-downgrade test: mock authorize returning downgrade_model -> claude-haiku-5-5
     const mockFetch: typeof fetch = async (url) => {
       const u = String(url);
       if (u.endsWith('/authorize')) {
         return new Response(
           JSON.stringify({
             decision: 'downgrade_model',
-            effectiveModelId: 'claude-haiku-4-5',
-            requestedModelId: 'claude-opus-4-1',
+            effectiveModelId: 'claude-haiku-5-5',
+            requestedModelId: 'claude-opus-5-5',
             estimatedCallCogsUsd: 2.8,
             effectiveCallCogsUsd: 0.19,
             estimatedCredits: 18,
@@ -140,7 +140,7 @@ describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Aud
     const downgraded = await sdk.wrapLLMCall({
       customerId: 'cust_meridian',
       feature: 'agent_workflow',
-      requestedModelId: 'claude-opus-4-1',
+      requestedModelId: 'claude-opus-5-5',
       estimatedInputTokens: 160_000,
       estimatedOutputTokens: 18_000,
       execute: async (effectiveModel) => ({
@@ -149,14 +149,12 @@ describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Aud
       }),
     });
     expect(downgraded.wasDowngraded).toBe(true);
-    expect(downgraded.effectiveModelId).toBe('claude-haiku-4-5');
-    expect(downgraded.result).toBe('ran on claude-haiku-4-5');
+    expect(downgraded.effectiveModelId).toBe('claude-haiku-5-5');
+    expect(downgraded.result).toBe('ran on claude-haiku-5-5');
   });
 
   it('ballast-audit CLI detects underwater accounts and computes zero-shock routing savings', () => {
-    const samplePath = path.resolve(
-      '/Users/tarunkumarmahato/.gemini/antigravity/scratch/ballast/packages/cli/sample-usage.csv',
-    );
+    const samplePath = path.resolve(process.cwd(), 'packages/cli/sample-usage.csv');
     const report = auditCsvString(fs.readFileSync(samplePath, 'utf8'));
     expect(report.totalAccounts).toBe(4);
     expect(report.underwaterCount).toBe(2);

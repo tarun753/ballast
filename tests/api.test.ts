@@ -43,19 +43,19 @@ describe('Ballast REST API & SQLite Integration', () => {
     const authUnderwater = await request(app).post('/api/v1/authorize').send({
       customerId: 'cust_meridian',
       feature: 'deep_research',
-      requestedModelId: 'claude-opus-4-1',
+      requestedModelId: 'claude-opus-5-5',
       estimatedInputTokens: 120_000,
       estimatedOutputTokens: 12_000,
       estimatedToolCalls: 4,
     });
     expect(authUnderwater.status).toBe(200);
     expect(authUnderwater.body.decision).toBe('downgrade_model');
-    expect(authUnderwater.body.effectiveModelId).toBe('gemini-2.5-flash');
+    expect(authUnderwater.body.effectiveModelId).toBe('gemini-3.5-flash-lite');
 
     const authHealthy = await request(app).post('/api/v1/authorize').send({
       customerId: 'cust_lumen',
       feature: 'chat_assist',
-      requestedModelId: 'gemini-2.5-flash',
+      requestedModelId: 'gemini-3.5-flash-lite',
       estimatedInputTokens: 8000,
       estimatedOutputTokens: 1000,
     });
@@ -65,21 +65,21 @@ describe('Ballast REST API & SQLite Integration', () => {
     const burst = await request(app).post('/api/v1/events/simulate-burst').send({
       customerId: 'cust_meridian',
       feature: 'agent_workflow',
-      modelId: 'claude-opus-4-1',
+      modelId: 'claude-opus-5-5',
       count: 6,
       enforceGuardrails: true,
     });
     expect(burst.status).toBe(201);
     expect(burst.body.ingestedCount).toBe(6);
     expect(burst.body.downgradedCount).toBe(6);
-    expect(burst.body.estimatedSavedUsd).toBeGreaterThan(5);
+    expect(burst.body.estimatedSavedUsd).toBeGreaterThan(3);
   });
 
   it('validates and commits CSV batches and exports CSV & CFO board pack JSON', async () => {
     const csv = [
       'customer_id,feature,model_id,input_tokens,output_tokens,cached_tokens,tool_calls',
-      'cust_lumen,doc_extract,gemini-2.5-flash,100000,10000,20000,1',
-      'unknown_acct,doc_extract,gemini-2.5-flash,1000,100,0,0',
+      'cust_lumen,doc_extract,gemini-3.5-flash-lite,100000,10000,20000,1',
+      'unknown_acct,doc_extract,gemini-3.5-flash-lite,1000,100,0,0',
     ].join('\n');
 
     const dryRun = await request(app).post('/api/v1/ingest/csv').send({ csv, commit: false });

@@ -21,80 +21,81 @@ function createRng(seed: number): () => number {
   };
 }
 
+// Official list prices, $ per 1M tokens, checked 2026-12-12
 export const DEFAULT_MODEL_RATES: ModelRate[] = [
   {
-    id: 'claude-opus-4-1',
+    id: 'claude-opus-5-5',
     provider: 'anthropic',
-    displayName: 'Claude Opus 4.1',
-    inputPer1M: 15.0,
-    outputPer1M: 75.0,
-    cachedInputPer1M: 1.5,
+    displayName: 'Claude Opus 5.5',
+    inputPer1M: 4,
+    outputPer1M: 20,
+    cachedInputPer1M: 0.2,
     perCallFee: 0.0,
     tier: 'frontier',
-    fallbackModelId: 'claude-sonnet-4-5',
+    fallbackModelId: 'claude-sonnet-5-5',
   },
   {
-    id: 'gpt-5',
+    id: 'gpt-6.3-astra',
     provider: 'openai',
-    displayName: 'GPT-5',
-    inputPer1M: 10.0,
-    outputPer1M: 40.0,
-    cachedInputPer1M: 1.25,
+    displayName: 'GPT-6.3 Astra',
+    inputPer1M: 8,
+    outputPer1M: 40,
+    cachedInputPer1M: 0.4,
     perCallFee: 0.0,
     tier: 'frontier',
-    fallbackModelId: 'gpt-4.1-mini',
+    fallbackModelId: 'gpt-6.1-terra',
   },
   {
-    id: 'claude-sonnet-4-5',
+    id: 'claude-sonnet-5-5',
     provider: 'anthropic',
-    displayName: 'Claude Sonnet 4.5',
-    inputPer1M: 3.0,
-    outputPer1M: 15.0,
-    cachedInputPer1M: 0.3,
-    perCallFee: 0.0,
-    tier: 'balanced',
-    fallbackModelId: 'claude-haiku-4-5',
-  },
-  {
-    id: 'gemini-2.5-pro',
-    provider: 'google',
-    displayName: 'Gemini 2.5 Pro',
-    inputPer1M: 2.5,
-    outputPer1M: 10.0,
-    cachedInputPer1M: 0.31,
-    perCallFee: 0.0,
-    tier: 'balanced',
-    fallbackModelId: 'gemini-2.5-flash',
-  },
-  {
-    id: 'claude-haiku-4-5',
-    provider: 'anthropic',
-    displayName: 'Claude Haiku 4.5',
-    inputPer1M: 0.8,
-    outputPer1M: 4.0,
-    cachedInputPer1M: 0.08,
-    perCallFee: 0.0,
-    tier: 'fast',
-    fallbackModelId: null,
-  },
-  {
-    id: 'gpt-4.1-mini',
-    provider: 'openai',
-    displayName: 'GPT-4.1 Mini',
-    inputPer1M: 0.4,
-    outputPer1M: 1.6,
+    displayName: 'Claude Sonnet 5.5',
+    inputPer1M: 2,
+    outputPer1M: 10,
     cachedInputPer1M: 0.1,
     perCallFee: 0.0,
+    tier: 'balanced',
+    fallbackModelId: 'claude-haiku-5-5',
+  },
+  {
+    id: 'gemini-4-hydrogen',
+    provider: 'google',
+    displayName: 'Gemini 4 Hydrogen',
+    inputPer1M: 1.5,
+    outputPer1M: 7.5,
+    cachedInputPer1M: 0.075,
+    perCallFee: 0.0,
+    tier: 'balanced',
+    fallbackModelId: 'gemini-3.5-flash-lite',
+  },
+  {
+    id: 'claude-haiku-5-5',
+    provider: 'anthropic',
+    displayName: 'Claude Haiku 5.5',
+    inputPer1M: 0.1,
+    outputPer1M: 0.5,
+    cachedInputPer1M: 0.01,
+    perCallFee: 0.0,
     tier: 'fast',
     fallbackModelId: null,
   },
   {
-    id: 'gemini-2.5-flash',
+    id: 'gpt-6.1-terra',
+    provider: 'openai',
+    displayName: 'GPT-6.1 Terra',
+    inputPer1M: 1,
+    outputPer1M: 5,
+    cachedInputPer1M: 0.05,
+    perCallFee: 0.0,
+    tier: 'fast',
+    fallbackModelId: null,
+  },
+  {
+    id: 'gemini-3.5-flash-lite',
     provider: 'google',
-    displayName: 'Gemini 2.5 Flash',
+    displayName: 'Gemini 3.5 Flash-Lite',
     inputPer1M: 0.3,
     outputPer1M: 2.5,
-    cachedInputPer1M: 0.075,
+    cachedInputPer1M: 0.03,
     perCallFee: 0.0,
     tier: 'fast',
     fallbackModelId: null,
@@ -205,7 +206,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 10,
     creditGrants: 8000,
     status: 'at_risk',
-    eventsCount: 225,
+    eventsCount: 450,
     profile: 'underwater_research',
   },
   {
@@ -218,7 +219,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 0,
     creditGrants: 2500,
     status: 'throttled',
-    eventsCount: 165,
+    eventsCount: 330,
     profile: 'underwater_agent',
   },
   {
@@ -231,7 +232,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 22,
     creditGrants: 20000,
     status: 'at_risk',
-    eventsCount: 290,
+    eventsCount: 580,
     profile: 'underwater_agent',
   },
   {
@@ -244,7 +245,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 15,
     creditGrants: 35000,
     status: 'active',
-    eventsCount: 310,
+    eventsCount: 620,
     profile: 'thin_enterprise',
   },
   {
@@ -257,7 +258,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 10,
     creditGrants: 5000,
     status: 'active',
-    eventsCount: 215,
+    eventsCount: 430,
     profile: 'thin_growth',
   },
   {
@@ -270,7 +271,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 5,
     creditGrants: 0,
     status: 'active',
-    eventsCount: 180,
+    eventsCount: 360,
     profile: 'thin_growth',
   },
   {
@@ -361,7 +362,7 @@ const CUSTOMER_ARCHETYPES: CustomerArchetype[] = [
     customDiscountPct: 8,
     creditGrants: 10000,
     status: 'active',
-    eventsCount: 230,
+    eventsCount: 460,
     profile: 'thin_enterprise',
   },
   {
@@ -391,7 +392,7 @@ export const DEFAULT_GUARDRAIL_POLICIES: GuardrailPolicy[] = [
     featureScope: 'all',
     thresholdValue: 38,
     action: 'downgrade_model',
-    fallbackModelId: 'gemini-2.5-flash',
+    fallbackModelId: 'gemini-3.5-flash-lite',
     triggerCount: 142,
     estimatedSavedUsd: 1842.6,
   },
@@ -406,7 +407,7 @@ export const DEFAULT_GUARDRAIL_POLICIES: GuardrailPolicy[] = [
     featureScope: 'agent_workflow',
     thresholdValue: 1.8,
     action: 'downgrade_model',
-    fallbackModelId: 'claude-haiku-4-5',
+    fallbackModelId: 'claude-haiku-5-5',
     triggerCount: 31,
     estimatedSavedUsd: 694.2,
   },
@@ -436,7 +437,7 @@ export const DEFAULT_GUARDRAIL_POLICIES: GuardrailPolicy[] = [
     featureScope: 'deep_research',
     thresholdValue: 650,
     action: 'throttle',
-    fallbackModelId: 'claude-sonnet-4-5',
+    fallbackModelId: 'claude-sonnet-5-5',
     triggerCount: 8,
     estimatedSavedUsd: 218.0,
   },
@@ -504,24 +505,24 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
       const r = rng();
 
       if (arch.profile === 'underwater_research') {
-        // Multi-step Claude Opus 4.1 & GPT-5 deep research trajectories (10-18 turns per run)
+        // Multi-step Claude Opus 5.5 & GPT-6.3 Astra deep research trajectories (10-18 turns per run)
         if (r < 0.56) {
           feature = 'deep_research';
-          modelId = rng() < 0.78 ? 'claude-opus-4-1' : 'gpt-5';
+          modelId = rng() < 0.78 ? 'claude-opus-5-5' : 'gpt-6.3-astra';
           inputTokens = Math.round(180_000 + rng() * 210_000);
           outputTokens = Math.round(18_000 + rng() * 26_000);
           cachedRatio = rng() * 0.08;
           toolCalls = Math.floor(6 + rng() * 10);
         } else if (r < 0.85) {
           feature = 'agent_workflow';
-          modelId = 'claude-opus-4-1';
+          modelId = 'claude-opus-5-5';
           inputTokens = Math.round(140_000 + rng() * 160_000);
           outputTokens = Math.round(14_000 + rng() * 20_000);
           cachedRatio = rng() * 0.1;
           toolCalls = Math.floor(8 + rng() * 12);
         } else {
           feature = 'doc_extract';
-          modelId = 'claude-sonnet-4-5';
+          modelId = 'claude-sonnet-5-5';
           inputTokens = Math.round(90_000 + rng() * 65_000);
           outputTokens = Math.round(7_000 + rng() * 7_000);
           cachedRatio = rng() * 0.15;
@@ -532,21 +533,21 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
         const scaleFactor = arch.planId === 'scale' ? 2.4 : 0.95;
         if (r < 0.62) {
           feature = 'agent_workflow';
-          modelId = rng() < 0.6 ? 'claude-opus-4-1' : 'gpt-5';
+          modelId = rng() < 0.6 ? 'claude-opus-5-5' : 'gpt-6.3-astra';
           inputTokens = Math.round((140_000 + rng() * 165_000) * scaleFactor);
           outputTokens = Math.round((14_000 + rng() * 21_000) * scaleFactor);
           cachedRatio = rng() * 0.1;
           toolCalls = Math.floor((8 + rng() * 14) * scaleFactor);
         } else if (r < 0.86) {
           feature = 'code_review';
-          modelId = 'gpt-5';
+          modelId = 'gpt-6.3-astra';
           inputTokens = Math.round((95_000 + rng() * 100_000) * scaleFactor);
           outputTokens = Math.round((10_000 + rng() * 13_000) * scaleFactor);
           cachedRatio = rng() * 0.12;
           toolCalls = Math.floor(4 + rng() * 6);
         } else {
           feature = 'chat_assist';
-          modelId = 'claude-sonnet-4-5';
+          modelId = 'claude-sonnet-5-5';
           inputTokens = Math.round((45_000 + rng() * 50_000) * scaleFactor);
           outputTokens = Math.round((5_000 + rng() * 6_000) * scaleFactor);
           cachedRatio = rng() * 0.2;
@@ -556,28 +557,28 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
         // High-volume enterprise deployments with heavy multi-agent orchestration (38-49% gross margin)
         if (r < 0.38) {
           feature = 'agent_workflow';
-          modelId = rng() < 0.52 ? 'claude-opus-4-1' : 'gpt-5';
+          modelId = rng() < 0.52 ? 'claude-opus-5-5' : 'gpt-6.3-astra';
           inputTokens = Math.round(420_000 + rng() * 440_000);
           outputTokens = Math.round(46_000 + rng() * 54_000);
           cachedRatio = 0.08 + rng() * 0.15;
           toolCalls = Math.floor(14 + rng() * 20);
         } else if (r < 0.7) {
           feature = 'deep_research';
-          modelId = rng() < 0.55 ? 'claude-opus-4-1' : 'claude-sonnet-4-5';
+          modelId = rng() < 0.55 ? 'claude-opus-5-5' : 'claude-sonnet-5-5';
           inputTokens = Math.round(360_000 + rng() * 340_000);
           outputTokens = Math.round(36_000 + rng() * 44_000);
           cachedRatio = 0.12 + rng() * 0.18;
           toolCalls = Math.floor(8 + rng() * 14);
         } else if (r < 0.88) {
           feature = 'code_review';
-          modelId = 'claude-sonnet-4-5';
+          modelId = 'claude-sonnet-5-5';
           inputTokens = Math.round(180_000 + rng() * 160_000);
           outputTokens = Math.round(20_000 + rng() * 22_000);
           cachedRatio = 0.18 + rng() * 0.2;
           toolCalls = 4;
         } else {
           feature = 'doc_extract';
-          modelId = 'gemini-2.5-pro';
+          modelId = 'gemini-4-hydrogen';
           inputTokens = Math.round(160_000 + rng() * 140_000);
           outputTokens = Math.round(14_000 + rng() * 14_000);
           cachedRatio = 0.2;
@@ -587,28 +588,28 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
         const tierMult = arch.planId === 'scale' ? 2.1 : 1.0;
         if (r < 0.36) {
           feature = 'agent_workflow';
-          modelId = rng() < 0.55 ? 'gpt-5' : 'claude-opus-4-1';
+          modelId = rng() < 0.55 ? 'gpt-6.3-astra' : 'claude-opus-5-5';
           inputTokens = Math.round((165_000 + rng() * 175_000) * tierMult);
           outputTokens = Math.round((18_000 + rng() * 22_000) * tierMult);
           cachedRatio = 0.12 + rng() * 0.14;
           toolCalls = Math.floor((6 + rng() * 10) * tierMult);
         } else if (r < 0.66) {
           feature = 'code_review';
-          modelId = rng() < 0.45 ? 'claude-opus-4-1' : 'claude-sonnet-4-5';
+          modelId = rng() < 0.45 ? 'claude-opus-5-5' : 'claude-sonnet-5-5';
           inputTokens = Math.round((120_000 + rng() * 130_000) * tierMult);
           outputTokens = Math.round((14_000 + rng() * 17_000) * tierMult);
           cachedRatio = 0.15 + rng() * 0.18;
           toolCalls = 3;
         } else if (r < 0.86) {
           feature = 'doc_extract';
-          modelId = 'gemini-2.5-pro';
+          modelId = 'gemini-4-hydrogen';
           inputTokens = Math.round((95_000 + rng() * 85_000) * tierMult);
           outputTokens = Math.round((9_000 + rng() * 10_000) * tierMult);
           cachedRatio = 0.2;
           toolCalls = 2;
         } else {
           feature = 'chat_assist';
-          modelId = 'claude-sonnet-4-5';
+          modelId = 'claude-sonnet-5-5';
           inputTokens = Math.round((45_000 + rng() * 45_000) * tierMult);
           outputTokens = Math.round((5_000 + rng() * 5_500) * tierMult);
           cachedRatio = 0.25;
@@ -626,28 +627,28 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
                 : 0.65;
         if (r < 0.24) {
           feature = 'agent_workflow';
-          modelId = 'claude-sonnet-4-5';
+          modelId = 'claude-sonnet-5-5';
           inputTokens = Math.round((95_000 + rng() * 85_000) * tierScale);
           outputTokens = Math.round((11_000 + rng() * 11_000) * tierScale);
           cachedRatio = 0.35 + rng() * 0.25;
           toolCalls = Math.floor((3 + rng() * 5) * tierScale);
         } else if (r < 0.5) {
           feature = 'code_review';
-          modelId = rng() < 0.5 ? 'gemini-2.5-pro' : 'claude-sonnet-4-5';
+          modelId = rng() < 0.5 ? 'gemini-4-hydrogen' : 'claude-sonnet-5-5';
           inputTokens = Math.round((80_000 + rng() * 75_000) * tierScale);
           outputTokens = Math.round((9_000 + rng() * 9_000) * tierScale);
           cachedRatio = 0.35 + rng() * 0.25;
           toolCalls = 2;
         } else if (r < 0.78) {
           feature = 'doc_extract';
-          modelId = rng() < 0.6 ? 'gemini-2.5-flash' : 'claude-haiku-4-5';
+          modelId = rng() < 0.6 ? 'gemini-3.5-flash-lite' : 'claude-haiku-5-5';
           inputTokens = Math.round((90_000 + rng() * 70_000) * tierScale);
           outputTokens = Math.round((8_000 + rng() * 8_000) * tierScale);
           cachedRatio = 0.4 + rng() * 0.2;
           toolCalls = 1;
         } else {
           feature = 'chat_assist';
-          modelId = rng() < 0.55 ? 'gpt-4.1-mini' : 'gemini-2.5-flash';
+          modelId = rng() < 0.55 ? 'gpt-6.1-terra' : 'gemini-3.5-flash-lite';
           inputTokens = Math.round((35_000 + rng() * 40_000) * tierScale);
           outputTokens = Math.round((4_000 + rng() * 5_000) * tierScale);
           cachedRatio = 0.45 + rng() * 0.25;
@@ -688,20 +689,20 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
     creditWeightMultipliers: { agent_workflow: 1.5, deep_research: 1.6 },
     routingRules: [
       {
-        fromModelId: 'claude-opus-4-1',
-        toModelId: 'claude-sonnet-4-5',
+        fromModelId: 'claude-opus-5-5',
+        toModelId: 'claude-sonnet-5-5',
         shiftPct: 65,
         featureScope: 'all' as const,
       },
       {
-        fromModelId: 'gpt-5',
-        toModelId: 'gpt-4.1-mini',
+        fromModelId: 'gpt-6.3-astra',
+        toModelId: 'gpt-6.1-terra',
         shiftPct: 55,
         featureScope: 'code_review' as const,
       },
     ],
     promptCacheLiftPct: 35,
-    enforceMarginFloorPct: 45,
+    enforceMarginFloorPct: null,
   };
   const routingOnlyRes = runPricingSimulation(
     customers,
@@ -714,7 +715,7 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
     id: 'scen_routing_cache',
     name: 'Zero-Price-Shock Rescue (Routing + Caching)',
     notes:
-      'Fixes underwater accounts purely via 65% Opus→Sonnet routing, 35% prompt caching, and a 45% margin circuit-breaker without raising base SaaS prices.',
+      'Fixes underwater accounts purely via 65% Opus→Sonnet routing, 55% Astra→Terra code review, and 35% prompt caching without raising base SaaS prices.',
     config: routingOnlyConfig,
     summary: routingOnlyRes.summary,
     createdAt: new Date(referenceNow.getTime() - 3600_000 * 6).toISOString(),
@@ -729,8 +730,8 @@ export function seedDatabase(db: BallastDB, referenceNow = new Date()): void {
     creditWeightMultipliers: { agent_workflow: 1.75, deep_research: 1.8 },
     routingRules: [
       {
-        fromModelId: 'claude-opus-4-1',
-        toModelId: 'claude-sonnet-4-5',
+        fromModelId: 'claude-opus-5-5',
+        toModelId: 'claude-sonnet-5-5',
         shiftPct: 50,
         featureScope: 'all' as const,
       },

@@ -33,14 +33,14 @@ const BASELINE_CONFIG: SimulationConfig = {
   },
   routingRules: [
     {
-      fromModelId: 'claude-opus-4-1',
-      toModelId: 'claude-sonnet-4-5',
+      fromModelId: 'claude-opus-5-5',
+      toModelId: 'claude-sonnet-5-5',
       shiftPct: 0,
       featureScope: 'all',
     },
     {
-      fromModelId: 'gpt-5',
-      toModelId: 'gpt-4.1-mini',
+      fromModelId: 'gpt-6.3-astra',
+      toModelId: 'gpt-6.1-terra',
       shiftPct: 0,
       featureScope: 'code_review',
     },
@@ -70,14 +70,14 @@ export const PricingReplayerView: React.FC<PricingReplayerViewProps> = ({
       ...BASELINE_CONFIG,
       routingRules: [
         {
-          fromModelId: 'claude-opus-4-1',
-          toModelId: 'claude-sonnet-4-5',
+          fromModelId: 'claude-opus-5-5',
+          toModelId: 'claude-sonnet-5-5',
           shiftPct: 60,
           featureScope: 'all',
         },
         {
-          fromModelId: 'gpt-5',
-          toModelId: 'gpt-4.1-mini',
+          fromModelId: 'gpt-6.3-astra',
+          toModelId: 'gpt-6.1-terra',
           shiftPct: 50,
           featureScope: 'code_review',
         },
@@ -311,8 +311,8 @@ export const PricingReplayerView: React.FC<PricingReplayerViewProps> = ({
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
                   <span className="text-[#151513] font-medium">
-                    Shift <span className="mono-num">claude-opus-4-1</span> →{' '}
-                    <span className="mono-num">sonnet-4-5</span>
+                    Shift <span className="mono-num">claude-opus-5-5</span> →{' '}
+                    <span className="mono-num">sonnet-5-5</span>
                   </span>
                   <span className="mono-num font-semibold text-[#1D4ED8]">
                     {config.routingRules[0]?.shiftPct ?? 0}%
@@ -330,15 +330,15 @@ export const PricingReplayerView: React.FC<PricingReplayerViewProps> = ({
                 />
                 <div className="flex justify-between text-[10px] text-[#847F75] mt-1">
                   <span>0% (keep Opus)</span>
-                  <span>80% cheaper per token</span>
+                  <span>50% cheaper per token</span>
                 </div>
               </div>
 
               <div>
                 <div className="flex justify-between text-xs mb-1.5">
                   <span className="text-[#151513] font-medium">
-                    Shift <span className="mono-num">gpt-5</span> code review →{' '}
-                    <span className="mono-num">gpt-4.1-mini</span>
+                    Shift <span className="mono-num">gpt-6.3-astra</span> code review →{' '}
+                    <span className="mono-num">gpt-6.1-terra</span>
                   </span>
                   <span className="mono-num font-semibold text-[#1D4ED8]">
                     {config.routingRules[1]?.shiftPct ?? 0}%
@@ -351,7 +351,7 @@ export const PricingReplayerView: React.FC<PricingReplayerViewProps> = ({
                   step={5}
                   value={config.routingRules[1]?.shiftPct ?? 0}
                   onChange={(e) => updateRoutingShift(1, Number(e.target.value))}
-                  aria-label="Shift GPT-5 code review to GPT-4.1 Mini"
+                  aria-label="Shift GPT-6.3 Astra code review to GPT-6.1 Terra"
                   className="w-full ballast-slider"
                 />
               </div>

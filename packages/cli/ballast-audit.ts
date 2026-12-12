@@ -12,13 +12,13 @@ export interface ProviderRate {
 }
 
 export const BUILTIN_MODEL_RATES: ProviderRate[] = [
-  { id: 'claude-opus-4-1', inputPer1M: 15.0, outputPer1M: 75.0, cachedInputPer1M: 1.5, perCallFee: 0 },
-  { id: 'gpt-5', inputPer1M: 10.0, outputPer1M: 40.0, cachedInputPer1M: 1.25, perCallFee: 0 },
-  { id: 'claude-sonnet-4-5', inputPer1M: 3.0, outputPer1M: 15.0, cachedInputPer1M: 0.3, perCallFee: 0 },
-  { id: 'gemini-2.5-pro', inputPer1M: 2.5, outputPer1M: 10.0, cachedInputPer1M: 0.31, perCallFee: 0 },
-  { id: 'claude-haiku-4-5', inputPer1M: 0.8, outputPer1M: 4.0, cachedInputPer1M: 0.08, perCallFee: 0 },
-  { id: 'gpt-4.1-mini', inputPer1M: 0.4, outputPer1M: 1.6, cachedInputPer1M: 0.1, perCallFee: 0 },
-  { id: 'gemini-2.5-flash', inputPer1M: 0.3, outputPer1M: 2.5, cachedInputPer1M: 0.075, perCallFee: 0 },
+  { id: 'claude-opus-5-5', inputPer1M: 4, outputPer1M: 20, cachedInputPer1M: 0.2, perCallFee: 0 },
+  { id: 'gpt-6.3-astra', inputPer1M: 8, outputPer1M: 40, cachedInputPer1M: 0.4, perCallFee: 0 },
+  { id: 'claude-sonnet-5-5', inputPer1M: 2, outputPer1M: 10, cachedInputPer1M: 0.1, perCallFee: 0 },
+  { id: 'gemini-4-hydrogen', inputPer1M: 1.5, outputPer1M: 7.5, cachedInputPer1M: 0.075, perCallFee: 0 },
+  { id: 'claude-haiku-5-5', inputPer1M: 0.1, outputPer1M: 0.5, cachedInputPer1M: 0.01, perCallFee: 0 },
+  { id: 'gpt-6.1-terra', inputPer1M: 1, outputPer1M: 5, cachedInputPer1M: 0.05, perCallFee: 0 },
+  { id: 'gemini-3.5-flash-lite', inputPer1M: 0.3, outputPer1M: 2.5, cachedInputPer1M: 0.03, perCallFee: 0 },
   { id: 'sandbox-exec', inputPer1M: 0, outputPer1M: 0, cachedInputPer1M: 0, perCallFee: 0.035 },
 ];
 
@@ -85,8 +85,8 @@ export function auditCsvString(csvText: string): AuditReport {
     .split(',')
     .map((h) => h.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_'));
   const rateMap = new Map(BUILTIN_MODEL_RATES.map((m) => [m.id, m]));
-  const sonnetRate = rateMap.get('claude-sonnet-4-5')!;
-  const miniRate = rateMap.get('gpt-4.1-mini')!;
+  const sonnetRate = rateMap.get('claude-sonnet-5-5')!;
+  const miniRate = rateMap.get('gpt-6.1-terra')!;
 
   const agg = new Map<
     string,
@@ -110,7 +110,7 @@ export function auditCsvString(csvText: string): AuditReport {
 
     const customer = rec.customer || rec.customer_id || rec.account || 'unknown_account';
     const monthlyRev = Number.parseFloat(rec.monthly_revenue_usd || rec.mrr_usd || '199') || 199;
-    const modelId = rec.model_id || rec.model || 'claude-sonnet-4-5';
+    const modelId = rec.model_id || rec.model || 'claude-sonnet-5-5';
     const inputTokens = Number.parseInt(rec.input_tokens || '0', 10) || 0;
     const outputTokens = Number.parseInt(rec.output_tokens || '0', 10) || 0;
     const cachedTokens = Number.parseInt(rec.cached_tokens || '0', 10) || 0;
@@ -119,17 +119,17 @@ export function auditCsvString(csvText: string): AuditReport {
     const rate = rateMap.get(modelId) ?? sonnetRate;
     const cogs = computeCogs(rate, inputTokens, outputTokens, cachedTokens, toolCalls);
 
-    // Zero-price-shock fix simulation: 65% Opus->Sonnet, 50% GPT-5->Mini, +35% prompt cache lift
+    // Zero-price-shock fix simulation: 65% Opus->Sonnet, 50% GPT-6.3 Astra->Terra, +35% prompt cache lift
     const boostedCache = Math.min(
       inputTokens,
       cachedTokens + Math.round(Math.max(0, inputTokens - cachedTokens) * 0.35),
     );
     const baseCachedCogs = computeCogs(rate, inputTokens, outputTokens, boostedCache, toolCalls);
     let simCogs = baseCachedCogs;
-    if (modelId === 'claude-opus-4-1') {
+    if (modelId === 'claude-opus-5-5') {
       const alt = computeCogs(sonnetRate, inputTokens, outputTokens, boostedCache, toolCalls);
       simCogs = baseCachedCogs * 0.35 + alt * 0.65;
-    } else if (modelId === 'gpt-5') {
+    } else if (modelId === 'gpt-6.3-astra') {
       const alt = computeCogs(miniRate, inputTokens, outputTokens, boostedCache, toolCalls);
       simCogs = baseCachedCogs * 0.5 + alt * 0.5;
     }
@@ -248,7 +248,7 @@ function formatTerminalReport(report: AuditReport): string {
 
   lines.push('─'.repeat(74));
   lines.push(
-    `  ${green}${bold}Quick Win (Zero Price Shock):${reset} Routing 65% Opus->Sonnet + 35% prompt caching`,
+    `  ${green}${bold}Quick Win (Zero Price Shock):${reset} 65% Opus->Sonnet, 50% Astra->Terra, 35% more caching`,
   );
   lines.push(
     `  saves ${green}${bold}$${report.zeroShockRoutingSavingsUsd.toFixed(2)}/mo${reset} and lifts gross margin to ${green}${bold}${report.projectedMarginAfterFixPct.toFixed(1)}%${reset}.`,

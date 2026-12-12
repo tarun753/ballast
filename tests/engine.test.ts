@@ -14,15 +14,21 @@ describe('Ballast Double-Entry Margin Engine', () => {
   const plansMap = new Map(DEFAULT_PRICING_PLANS.map((p) => [p.id, p]));
 
   it('computes exact provider COGS with cached input tokens and tool calls', () => {
-    const opus = modelsMap.get('claude-opus-4-1')!;
-    // 100k input, 40k cached -> 60k uncached @ $15/1M ($0.90) + 40k cached @ $1.5/1M ($0.06)
-    // + 10k output @ $75/1M ($0.75) + 5 tool calls @ $0.008 ($0.04) = $1.75
+    const opus = modelsMap.get('claude-opus-5-5')!;
+    // 100k input, 40k cached -> 60k uncached @ $4/1M ($0.24) + 40k cached @ $0.20/1M ($0.008)
+    // + 10k output @ $20/1M ($0.20) + 5 tool calls @ $0.008 ($0.04) = $0.488
     const cogs = computeEventCogsUsd(opus, 100_000, 10_000, 40_000, 5);
-    expect(cogs).toBeCloseTo(1.75, 5);
+    expect(cogs).toBeCloseTo(0.488, 5);
+  });
+
+  it('applies Haiku 5.5 long-prompt pricing only above 100k input tokens', () => {
+    const haiku = modelsMap.get('claude-haiku-5-5')!;
+    expect(computeEventCogsUsd(haiku, 100_000, 10_000, 0, 0)).toBeCloseTo(0.015, 6);
+    expect(computeEventCogsUsd(haiku, 200_000, 10_000, 0, 0)).toBeCloseTo(0.125, 6);
   });
 
   it('clamps cached tokens so they never exceed total input tokens', () => {
-    const sonnet = modelsMap.get('claude-sonnet-4-5')!;
+    const sonnet = modelsMap.get('claude-sonnet-5-5')!;
     const cogs = computeEventCogsUsd(sonnet, 50_000, 0, 999_999, 0);
     expect(cogs).toBeCloseTo((50_000 / 1_000_000) * sonnet.cachedInputPer1M, 6);
   });
@@ -49,7 +55,7 @@ describe('Ballast Double-Entry Margin Engine', () => {
       id: `e_${i}`,
       customerId: 'cust_test',
       feature: 'agent_workflow',
-      modelId: 'claude-opus-4-1',
+      modelId: 'claude-opus-5-5',
       provider: 'anthropic',
       inputTokens: 100_000,
       outputTokens: 10_000,
@@ -84,8 +90,8 @@ describe('Ballast Double-Entry Margin Engine', () => {
         creditWeightMultipliers: {},
         routingRules: [
           {
-            fromModelId: 'claude-opus-4-1',
-            toModelId: 'claude-sonnet-4-5',
+            fromModelId: 'claude-opus-5-5',
+            toModelId: 'claude-sonnet-5-5',
             shiftPct: 80,
             featureScope: 'all',
           },
@@ -115,7 +121,7 @@ describe('Ballast Double-Entry Margin Engine', () => {
       {
         customerId: meridian.id,
         feature: 'agent_workflow',
-        requestedModelId: 'claude-opus-4-1',
+        requestedModelId: 'gpt-6.3-astra',
         estimatedInputTokens: 200_000,
         estimatedOutputTokens: 30_000,
         estimatedToolCalls: 8,
@@ -128,7 +134,7 @@ describe('Ballast Double-Entry Margin Engine', () => {
 
     expect(decision.decision).toBe('downgrade_model');
     expect(decision.triggeredPolicyId).toBe('pol_runaway_agent');
-    expect(decision.effectiveModelId).toBe('claude-haiku-4-5');
+    expect(decision.effectiveModelId).toBe('claude-haiku-5-5');
     expect(decision.effectiveCallCogsUsd).toBeLessThan(decision.estimatedCallCogsUsd);
   });
 });
