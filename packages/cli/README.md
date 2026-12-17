@@ -26,6 +26,12 @@ RocketOps Agents,149,gpt-6.3-astra,4500000,620000,100000,120
 BrightFin Copilot,990,claude-sonnet-5-5,12000000,1400000,4200000,80
 ```
 
+Your own export probably works as it is: names like `user_id`, `plan_price`, `prompt_tokens` and `completion_tokens` are understood.
+
+**Using a model that is not listed below?** Add a `cost_usd` column. Your own cost always wins over the built-in prices. Rows with an unknown model and no cost count as $0 and are flagged, never guessed.
+
+Use one full month: revenue is monthly.
+
 Supported built-in model rate cards:
 `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.3-astra`, `gpt-6.1-terra`, `gemini-4-hydrogen`, `gemini-3.5-flash-lite`, `sandbox-exec`.
 

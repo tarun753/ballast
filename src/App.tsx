@@ -21,6 +21,9 @@ import { PricingReplayerView } from './views/PricingReplayerView.tsx';
 import { GuardrailsLabView } from './views/GuardrailsLabView.tsx';
 import { IngestRatesView } from './views/IngestRatesView.tsx';
 import { CustomerDrawer } from './components/CustomerDrawer.tsx';
+import { LeadDialog } from './components/LeadDialog.tsx';
+import { MarginCheckDialog } from './components/MarginCheckDialog.tsx';
+import { CONTACT_URL, isPublicDemo, leadsEnabled } from './lib/leads.ts';
 
 type TabKey = 'ledger' | 'replayer' | 'guardrails' | 'ingest';
 
@@ -33,6 +36,8 @@ const TABS: { key: TabKey; label: string; shortLabel: string; icon: React.Compon
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabKey>('ledger');
+  const [leadOpen, setLeadOpen] = useState(false);
+  const [checkOpen, setCheckOpen] = useState(false);
   const [overview, setOverview] = useState<PortfolioOverview | null>(null);
   const [plans, setPlans] = useState<PricingPlan[]>([]);
   const [models, setModels] = useState<ModelRate[]>([]);
@@ -90,7 +95,7 @@ export function App() {
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2 h-2 rounded-full bg-[#2F9E74] shrink-0" aria-hidden="true" />
             <span className="truncate">
-              Local SQLite Ledger ·{' '}
+              {isPublicDemo ? 'Public demo' : 'Local SQLite Ledger'} ·{' '}
               {overview
                 ? `${overview.totalEvents.toLocaleString()} double-entry runs · Sample 30d AI SaaS portfolio loaded`
                 : 'Connecting to Ballast ledger…'}
@@ -177,6 +182,28 @@ export function App() {
 
       {/* Main Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+        <section className="mb-5 p-5 rounded-[10px] bg-[#151513] text-[#F7F6F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-bold leading-tight">Which of your customers cost more than they pay?</h2>
+            <p className="mt-1 text-sm text-[#D8D5CB]">
+              {isPublicDemo ? 'The 14 below are made up. Check your own' : 'Check any usage file'} in your browser. Nothing is uploaded.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+            <button
+              onClick={() => setCheckOpen(true)}
+              className="h-12 px-5 rounded-md bg-[#F7F6F2] text-[#151513] text-base font-medium hover:bg-[#FFFFFF]"
+            >
+              Check my customers
+            </button>
+            {leadsEnabled && (
+              <button onClick={() => setLeadOpen(true)} className="h-12 px-5 rounded-md border border-[#847F75] text-base font-medium hover:bg-[#2A2A26]">
+                Get help
+              </button>
+            )}
+          </div>
+        </section>
+
         {error && (
           <div className="mb-5 p-4 rounded-lg bg-[#FCECEB] border border-[#F2C3C0] text-sm text-[#B42318] flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
@@ -247,8 +274,10 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-[#5C5951]">
           <div>
             <strong className="text-[#151513] font-semibold">Ballast</strong> · Double-entry AI
-            margin ledger, pricing replayer &amp; runtime guardrails. All ledger data stays in your
-            local SQLite store.
+            margin ledger, pricing replayer &amp; runtime guardrails.{' '}
+            {isPublicDemo
+              ? 'This demo is shared: everything in it is sample data, and anyone can change it.'
+              : 'All ledger data stays in your local SQLite store.'}
           </div>
           <div className="mono-num text-[#847F75]">
             API: /api/v1/authorize · /api/v1/events · /api/v1/simulate
@@ -263,6 +292,8 @@ export function App() {
         onClose={() => setSelectedCustomerId(null)}
         onUpdated={loadAll}
       />
+      <MarginCheckDialog open={checkOpen} onClose={() => setCheckOpen(false)} contactUrl={CONTACT_URL} />
+      {leadsEnabled && <LeadDialog open={leadOpen} onClose={() => setLeadOpen(false)} />}
     </div>
   );
 }

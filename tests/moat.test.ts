@@ -6,7 +6,7 @@ import { BallastDB } from '../server/db.ts';
 import { seedDatabase } from '../server/seed.ts';
 import { createApp } from '../server/app.ts';
 import { createBallastClient } from '../packages/sdk/index.ts';
-import { auditCsvString } from '../packages/cli/ballast-audit.ts';
+import { auditCsvString, auditNotes } from '../packages/cli/ballast-audit.ts';
 
 describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Audit CLI', () => {
   it('deduplicates event ingestion via idempotencyKey so retries never double-charge', async () => {
@@ -161,5 +161,44 @@ describe('Ballast Production Moat: Idempotency, Fail-Open SDK, Stripe Sync & Aud
     expect(report.underwaterBleedUsd).toBeGreaterThan(100);
     expect(report.zeroShockRoutingSavingsUsd).toBeGreaterThan(200);
     expect(report.projectedMarginAfterFixPct).toBeGreaterThan(report.blendedGrossMarginPct);
+  });
+
+  it('ballast-audit never guesses: unknown models count as $0 and are flagged, missing revenue is left out', () => {
+    const report = auditCsvString(
+      'customer,monthly_revenue_usd,model_id,input_tokens,output_tokens\nA,100,mystery-1,1000000,0\nB,,claude-opus-5-5,1000000,0\nC,0,claude-opus-5-5,1000000,0',
+    );
+    expect(report.unpricedModels).toEqual(['mystery-1']);
+    expect(report.missingRevenue).toEqual(['B']);
+    expect(report.accounts.map((a) => [a.customer, a.aiCogsUsd, a.incomplete])).toEqual([
+      ['C', 4, false],
+      ['A', 0, true],
+    ]);
+  });
+
+  it('ballast-audit reads ordinary exports: other column names, quotes, $ and commas, own cost', () => {
+    const report = auditCsvString(
+      'user_id,plan_price,model,prompt_tokens,completion_tokens,cost_usd,date\n"Smith, Co",$29,gpt-4o-mini,"1,200,000",300000,0.36,2026-11-01\nu2,"$1,029.00",gpt-4o-mini,9,9,"1,030.50",2026-11-30\nu2,,x,1,1,1,2026-11-12',
+    );
+    expect(report.accounts.map((a) => [a.customer, a.monthlyRevenueUsd, a.aiCogsUsd, a.band])).toEqual([
+      ['u2', 1029, 1031.5, 'underwater'],
+      ['Smith, Co', 29, 0.36, 'healthy'],
+    ]);
+    expect(report.underwaterBleedUsd).toBe(2.5);
+    expect(report.periodDays).toBe(30);
+    expect(auditNotes(report)).toEqual([]);
+  });
+
+  it('ballast-audit counts cached tokens the way each provider reports them', () => {
+    const cost = (csv: string) => auditCsvString(csv).totalCogsUsd;
+    // OpenAI style: 1M input includes 400k cached. 0.6M * $8 + 0.4M * $0.40
+    expect(cost('customer,mrr,model,prompt_tokens,completion_tokens,cached_tokens\nA,10,gpt-6.3-astra,1000000,0,400000')).toBe(4.96);
+    // Anthropic style: cache reads and writes come on top. 1M * $4 + 1M * $0.20 + 1M * $5
+    expect(
+      cost('customer,mrr,model,input_tokens,output_tokens,cache_read_input_tokens,cache_creation_input_tokens\nA,10,anthropic/claude-opus-5-5-20261101,1000000,0,1000000,1000000'),
+    ).toBe(9.2);
+  });
+
+  it('ballast-audit says which column is missing', () => {
+    expect(() => auditCsvString('user,tokens\na,5')).toThrow(/monthly_revenue_usd.*Found: user, tokens/);
   });
 });

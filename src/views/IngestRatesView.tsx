@@ -18,6 +18,7 @@ import type {
   UsageEvent,
 } from '../../shared/types.ts';
 import { api, fmtUsd } from '../lib/api.ts';
+import { isPublicDemo } from '../lib/leads.ts';
 
 interface IngestRatesViewProps {
   models: ModelRate[];
@@ -207,14 +208,15 @@ export const IngestRatesView: React.FC<IngestRatesViewProps> = ({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold text-[#151513]">
-                Import Real Usage Logs (CSV)
+                {isPublicDemo ? 'Import Usage Logs (CSV), sample data only' : 'Import Real Usage Logs (CSV)'}
               </h2>
               <p className="text-xs text-[#5C5951] mt-0.5">
-                Audit your own OpenAI, Anthropic, or Gemini logs locally. Data stays inside your
-                SQLite ledger—nothing leaves this machine.
+                {isPublicDemo
+                  ? 'This public demo sends what you paste here to a shared server and only accepts the sample customers. For your own data, use “Check my customers” above.'
+                  : 'Audit your own OpenAI, Anthropic, or Gemini logs locally. Data stays inside your SQLite ledger—nothing leaves this machine.'}
               </p>
             </div>
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] bg-[#FFFFFF] hover:bg-[#F0EFE9] cursor-pointer">
+            {!isPublicDemo && <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-[#D8D4C8] bg-[#FFFFFF] hover:bg-[#F0EFE9] cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               Upload .csv
               <input
@@ -223,7 +225,7 @@ export const IngestRatesView: React.FC<IngestRatesViewProps> = ({
                 onChange={handleFileUpload}
                 className="sr-only"
               />
-            </label>
+            </label>}
           </div>
 
           <textarea

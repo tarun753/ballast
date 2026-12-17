@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["ballast-audit.ts"]
+  "include": ["ballast-audit.ts", "audit.ts"]
 }

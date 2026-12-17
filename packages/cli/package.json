@@ -1,6 +1,6 @@
 {
   "name": "ballast-audit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "100% offline CLI to audit which AI SaaS customers cost more in LLM tokens than they pay.",
   "license": "MIT",
   "homepage": "https://github.com/tarun753/ballast#readme",
